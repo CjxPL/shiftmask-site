@@ -171,6 +171,7 @@ form{margin:0 0 28px}
   background:var(--surface);border:1px solid var(--rule);border-left:2px solid var(--cobalt);
   padding:18px 22px;margin:36px 0 0;border-radius:2px;
 }
+.callout[hidden]{display:none}
 .callout p{color:var(--muted);margin:0;font-size:14.5px}
 .callout strong{color:var(--fog);font-weight:600}
 
@@ -226,6 +227,10 @@ footer .rights{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;colo
     <p class="eyebrow">Activation</p>
     <h1>Activate ShiftMask</h1>
     <p class="lede">Enter the email you purchased with and the device ID shown on ShiftMask's activation screen. We'll hand back a signed license token — paste it into the app and you're done.</p>
+
+    <div class="callout" id="paid-note" hidden style="margin:0 0 28px">
+      <p><strong>Thank you for buying ShiftMask.</strong> Use the same email you entered at checkout. Your receipt comes by email from Link, the payment service.</p>
+    </div>
 
     <form id="activate-form" novalidate>
       <div class="field">
@@ -288,6 +293,10 @@ footer .rights{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;colo
 <script>
 (function () {
   var API_URL = "https://shiftmask-activate.konradmyslinski.workers.dev/api/activate";
+  if (/[?&]purchased=1\b/.test(location.search)) {
+    var paidNote = document.getElementById("paid-note");
+    if (paidNote) paidNote.hidden = false;
+  }
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var HW_RE = /^[0-9A-F]{16}$/;
 

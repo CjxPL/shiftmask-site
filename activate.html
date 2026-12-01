@@ -371,7 +371,7 @@ footer .rights{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;colo
           return;
         }
         var customer = (result.data && result.data.customer) || email;
-        showStatus("success", "Activated — welcome, " + customer + ". Copy the token below into ShiftMask's activation screen.");
+        showStatus("success", "Activated — welcome, " + String(customer).replace(/\.+$/, "") + ". Copy the token below into ShiftMask's activation screen.");
         tokenBox.textContent = result.data.token;
         resultEl.classList.add("show");
       })
